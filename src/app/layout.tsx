@@ -12,13 +12,13 @@ const inter = Inter({ subsets: ["latin"], variable: "--font-inter" });
 
 export const metadata: Metadata = {
 	title: {
-		default: "RapidCare Dispatch — Emergency Ambulance Dispatch System",
-		template: "%s | RapidCare Dispatch",
+		default: "Emergency Ambulance Dispatch — Emergency Ambulance Dispatch System",
+		template: "%s | Emergency Ambulance Dispatch",
 	},
 	description:
-		"Request an ambulance in seconds. RapidCare Dispatch connects patients to the nearest available ambulance, tracks the trip in real time, and handles payment end to end.",
+		"Request an ambulance in seconds. Emergency Ambulance Dispatch connects patients to the nearest available ambulance, tracks the trip in real time, and handles payment end to end.",
 	openGraph: {
-		title: "RapidCare Dispatch — Emergency Ambulance Dispatch System",
+		title: "Emergency Ambulance Dispatch — Emergency Ambulance Dispatch System",
 		description: "Request an ambulance in seconds and track your trip in real time.",
 		type: "website",
 	},

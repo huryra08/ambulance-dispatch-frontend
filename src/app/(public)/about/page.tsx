@@ -4,7 +4,7 @@ import { Card, CardContent } from "@/components/ui/card";
 
 export const metadata: Metadata = {
 	title: "About Us",
-	description: "Learn about RapidCare Dispatch's mission to make emergency ambulance access fast, transparent, and reliable.",
+	description: "Learn about Emergency Ambulance Dispatch's mission to make emergency ambulance access fast, transparent, and reliable.",
 };
 
 const VALUES = [
@@ -38,9 +38,9 @@ export default function AboutPage() {
 	return (
 		<div className="container py-16">
 			<div className="mx-auto max-w-2xl text-center">
-				<h1 className="text-4xl font-bold tracking-tight">About RapidCare Dispatch</h1>
+				<h1 className="text-4xl font-bold tracking-tight">About Emergency Ambulance Dispatch</h1>
 				<p className="mt-4 text-lg text-muted-foreground">
-					We built RapidCare Dispatch because every minute between a 999 call and an ambulance arriving
+					We built Emergency Ambulance Dispatch because every minute between a 999 call and an ambulance arriving
 					matters. Our platform connects patients, drivers, hospitals, and dispatchers on one system —
 					replacing phone-tag with a transparent, trackable workflow.
 				</p>

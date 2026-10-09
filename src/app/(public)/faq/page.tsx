@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 
 export const metadata: Metadata = {
 	title: "Frequently Asked Questions",
-	description: "Answers to common questions about requesting an ambulance, pricing, and how RapidCare Dispatch works.",
+	description: "Answers to common questions about requesting an ambulance, pricing, and how Emergency Ambulance Dispatch works.",
 };
 
 const FAQS = [

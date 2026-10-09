@@ -33,7 +33,7 @@ export function VerifyEmailForm({ email }: { email: string }) {
 			return;
 		}
 
-		toast.success("Email verified! Welcome to RapidCare Dispatch.");
+		toast.success("Email verified! Welcome to Emergency Ambulance Dispatch.");
 		router.push("/dashboard");
 		router.refresh();
 	};

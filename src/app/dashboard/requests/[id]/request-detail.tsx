@@ -167,7 +167,7 @@ export function RequestDetail({ requestId }: { requestId: string }) {
 							</CardHeader>
 							<CardContent className="space-y-2">
 								<Button
-									className="w-full"
+									className="w-full bg-rose-700 text-white shadow-sm hover:bg-rose-800"
 									disabled={initiatePayment.isPending}
 									onClick={() => handlePay("BKASH")}
 								>
@@ -175,7 +175,7 @@ export function RequestDetail({ requestId }: { requestId: string }) {
 								</Button>
 								<Button
 									variant="outline"
-									className="w-full"
+									className="w-full border-sky-200 bg-sky-50 text-sky-900 hover:bg-sky-100 hover:text-sky-950"
 									disabled={initiatePayment.isPending}
 									onClick={() => handlePay("SSLCOMMERZ")}
 								>

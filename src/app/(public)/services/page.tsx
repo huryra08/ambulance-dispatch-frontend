@@ -6,7 +6,7 @@ import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 
 export const metadata: Metadata = {
 	title: "Services",
-	description: "Ambulance types and dispatch services offered on RapidCare Dispatch, from basic transport to ICU-equipped critical care.",
+	description: "Ambulance types and dispatch services offered on Emergency Ambulance Dispatch, from basic transport to ICU-equipped critical care.",
 };
 
 const SERVICES = [

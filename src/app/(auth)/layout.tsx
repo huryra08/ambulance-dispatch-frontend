@@ -8,7 +8,7 @@ export default function AuthLayout({ children }: { children: React.ReactNode }) 
 				<span className="flex h-9 w-9 items-center justify-center rounded-full bg-primary text-primary-foreground">
 					<Siren className="h-5 w-5" />
 				</span>
-				RapidCare Dispatch
+				Emergency Ambulance Dispatch
 			</Link>
 			<div className="w-full max-w-md">{children}</div>
 		</div>

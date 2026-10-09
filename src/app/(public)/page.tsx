@@ -7,7 +7,7 @@ import { Card, CardContent } from "@/components/ui/card";
 export const metadata: Metadata = {
 	title: "Request an Ambulance in Seconds",
 	description:
-		"RapidCare Dispatch connects patients to the nearest available ambulance, tracks the trip in real time, and handles payment end to end.",
+		"Emergency Ambulance Dispatch connects patients to the nearest available ambulance, tracks the trip in real time, and handles payment end to end.",
 };
 
 const STEPS = [
@@ -78,7 +78,7 @@ export default function HomePage() {
 
 			<section className="container py-16">
 				<div className="mx-auto max-w-2xl text-center">
-					<h2 className="text-3xl font-bold">How RapidCare works</h2>
+					<h2 className="text-3xl font-bold">How Emergency Ambulance Dispatch works</h2>
 					<p className="mt-3 text-muted-foreground">
 						Three steps from emergency to hospital, fully tracked end to end.
 					</p>

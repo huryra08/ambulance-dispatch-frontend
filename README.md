@@ -1,4 +1,4 @@
-# 🚑 RapidCare Dispatch — Frontend
+# 🚑 Emergency Ambulance Dispatch — Frontend
 
 A production-style Next.js (App Router) frontend for the Emergency Ambulance
 Dispatch System, built against the real backend API (Node/Express/Prisma)

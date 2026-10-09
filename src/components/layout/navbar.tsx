@@ -26,7 +26,7 @@ export async function Navbar() {
 					<span className="flex h-8 w-8 items-center justify-center rounded-full bg-primary text-primary-foreground">
 						<Siren className="h-4 w-4" />
 					</span>
-					RapidCare Dispatch
+					Emergency Ambulance Dispatch
 				</Link>
 
 				<nav className="hidden items-center gap-6 md:flex">

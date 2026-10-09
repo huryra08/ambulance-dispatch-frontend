@@ -13,7 +13,6 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/com
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Separator } from "@/components/ui/separator";
-import { useSendPasswordReset } from "@/hooks/use-auth";
 import { type LoginValues, loginSchema } from "@/lib/validations/auth";
 import type { Role, User } from "@/types";
 
@@ -28,28 +27,13 @@ export function LoginForm() {
 	const searchParams = useSearchParams();
 	const { updateUser } = useAuth();
 	const redirectTo = searchParams.get("redirectTo");
-	const sendPasswordReset = useSendPasswordReset();
 	const googleClientId = process.env.NEXT_PUBLIC_GOOGLE_CLIENT_ID;
 
 	const {
 		register,
 		handleSubmit,
-		getValues,
-		trigger,
 		formState: { errors, isSubmitting },
 	} = useForm<LoginValues>({ resolver: zodResolver(loginSchema) });
-
-	const handleForgotPassword = async () => {
-		const isEmailValid = await trigger("email");
-		if (!isEmailValid) return;
-
-		try {
-			await sendPasswordReset.mutateAsync(getValues("email"));
-			toast.success("If an account exists for this email, a password reset message will be sent.");
-		} catch (error) {
-			toast.error(error instanceof Error ? error.message : "Could not request a password reset");
-		}
-	};
 
 	const finishLogin = (user: User) => {
 		updateUser(user);
@@ -127,14 +111,8 @@ export function LoginForm() {
 					<div className="space-y-2">
 						<div className="flex items-center justify-between">
 							<Label htmlFor="password">Password</Label>
-							<Button
-								type="button"
-								variant="link"
-								className="h-auto p-0 text-sm font-normal"
-								disabled={sendPasswordReset.isPending || isSubmitting}
-								onClick={handleForgotPassword}
-							>
-								{sendPasswordReset.isPending ? "Sending..." : "Forgot password?"}
+							<Button asChild variant="link" className="h-auto p-0 text-sm font-normal">
+								<Link href="/forgot-password">Forgot password?</Link>
 							</Button>
 						</div>
 						<Input id="password" type="password" {...register("password")} />

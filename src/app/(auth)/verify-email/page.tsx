@@ -5,10 +5,12 @@ export const metadata: Metadata = {
 	title: "Verify Your Email",
 };
 
-export default function VerifyEmailPage({
+export default async function VerifyEmailPage({
 	searchParams,
 }: {
-	searchParams: { email?: string };
+	searchParams: Promise<{ email?: string }>;
 }) {
-	return <VerifyEmailForm email={searchParams.email ?? ""} />;
+	const { email } = await searchParams;
+
+	return <VerifyEmailForm email={email ?? ""} />;
 }

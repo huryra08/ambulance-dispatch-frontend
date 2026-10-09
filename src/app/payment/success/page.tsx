@@ -32,7 +32,7 @@ export default function PaymentSuccessPage({
 				<Button asChild variant="outline">
 					<Link href="/">Back to home</Link>
 				</Button>
-				<Button asChild>
+				<Button asChild className="bg-emerald-600 text-white shadow-sm hover:bg-emerald-700">
 					<Link href="/dashboard/payments">View payment history</Link>
 				</Button>
 			</div>

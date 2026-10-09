@@ -5,7 +5,7 @@ import { ContactForm } from "./contact-form";
 
 export const metadata: Metadata = {
 	title: "Contact Us",
-	description: "Get in touch with RapidCare Dispatch for partnerships, support, or emergency service integration.",
+	description: "Get in touch with Emergency Ambulance Dispatch for partnerships, support, or emergency service integration.",
 };
 
 const CONTACT_DETAILS = [

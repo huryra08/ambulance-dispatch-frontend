@@ -10,7 +10,7 @@ export function Footer() {
 						<span className="flex h-7 w-7 items-center justify-center rounded-full bg-primary text-primary-foreground">
 							<Siren className="h-3.5 w-3.5" />
 						</span>
-						RapidCare Dispatch
+						Emergency Ambulance Dispatch
 					</div>
 					<p className="mt-3 text-sm text-slate-300">
 						Connecting emergencies to the nearest available ambulance, in minutes.
@@ -67,7 +67,7 @@ export function Footer() {
 			</div>
 
 			<div className="border-t border-slate-800 py-6 text-center text-xs text-slate-400">
-				© {new Date().getFullYear()} RapidCare Dispatch. All rights reserved.
+				© {new Date().getFullYear()} Emergency Ambulance Dispatch. All rights reserved.
 			</div>
 		</footer>
 	);

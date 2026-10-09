@@ -43,7 +43,7 @@ export function DashboardSidebar({
 						<span className="flex h-8 w-8 items-center justify-center rounded-full bg-primary text-primary-foreground">
 							<Siren className="h-4 w-4" />
 						</span>
-						RapidCare
+						Emergency Ambulance Dispatch
 					</Link>
 					<button
 						className="text-slate-300 transition-colors hover:text-white md:hidden"
