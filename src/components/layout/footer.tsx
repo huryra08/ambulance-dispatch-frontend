@@ -3,11 +3,11 @@ import Link from "next/link";
 
 export function Footer() {
 	return (
-		<footer className="border-t border-white/20 bg-[#054955] text-white">
-			<div className="container grid gap-8 py-12 md:grid-cols-4">
+		<footer className="border-t border-teal-950 bg-[#062f35] text-white">
+			<div className="mx-auto grid max-w-7xl gap-8 px-4 py-12 sm:px-6 md:grid-cols-4 lg:px-8">
 				<div>
 					<div className="flex items-center gap-2 font-bold text-white">
-						<span className="flex h-7 w-7 items-center justify-center rounded-full bg-primary text-primary-foreground">
+						<span className="flex h-7 w-7 items-center justify-center rounded-full bg-rose-600 text-white">
 							<Siren className="h-3.5 w-3.5" />
 						</span>
 						Emergency Ambulance Dispatch
@@ -61,12 +61,17 @@ export function Footer() {
 
 				<div>
 					<h4 className="text-sm font-semibold text-white">Emergency Hotline</h4>
-					<p className="mt-3 text-2xl font-bold text-rose-400">999</p>
+					<a
+						href="tel:999"
+						className="mt-3 inline-block text-2xl font-bold text-rose-400 transition-colors hover:text-rose-300 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-rose-300"
+					>
+						999
+					</a>
 					<p className="mt-1 text-sm text-slate-300">Available 24/7 nationwide</p>
 				</div>
 			</div>
 
-			<div className="border-t border-slate-800 py-6 text-center text-xs text-slate-400">
+			<div className="border-t border-white/10 py-6 text-center text-xs text-slate-400">
 				© {new Date().getFullYear()} Emergency Ambulance Dispatch. All rights reserved.
 			</div>
 		</footer>

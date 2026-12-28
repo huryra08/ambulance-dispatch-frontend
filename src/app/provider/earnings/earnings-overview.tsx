@@ -1,11 +1,11 @@
 "use client";
 
+import { CheckCircle2, DollarSign, TrendingUp } from "lucide-react";
 import { Bar, BarChart, CartesianGrid, ResponsiveContainer, Tooltip, XAxis, YAxis } from "recharts";
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { EmptyState } from "@/components/shared/empty-state";
 import { StatCard } from "@/components/shared/stat-card";
+import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { useDriverAssignedRequests } from "@/hooks/use-emergency-requests";
-import { CheckCircle2, DollarSign, TrendingUp } from "lucide-react";
 
 export function EarningsOverview() {
 	const { data, isLoading } = useDriverAssignedRequests();
@@ -46,11 +46,11 @@ export function EarningsOverview() {
 					) : (
 						<ResponsiveContainer width="100%" height="100%">
 							<BarChart data={chartData}>
-								<CartesianGrid strokeDasharray="3 3" vertical={false} />
-								<XAxis dataKey="date" tick={{ fontSize: 12 }} />
-								<YAxis tick={{ fontSize: 12 }} />
+								<CartesianGrid stroke="var(--color-border)" strokeDasharray="3 3" vertical={false} />
+								<XAxis dataKey="date" tick={{ fontSize: 12, fill: "var(--color-muted-foreground)" }} />
+								<YAxis tick={{ fontSize: 12, fill: "var(--color-muted-foreground)" }} />
 								<Tooltip formatter={(value: number) => [`৳${value}`, "Fare"]} />
-								<Bar dataKey="fare" fill="#4f46e5" radius={[4, 4, 0, 0]} />
+								<Bar dataKey="fare" fill="var(--color-ambulance-red)" radius={[8, 8, 0, 0]} />
 							</BarChart>
 						</ResponsiveContainer>
 					)}

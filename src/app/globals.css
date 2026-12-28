@@ -5,10 +5,14 @@
 	--foreground: 222 47% 11%;
 	--card: 0 0% 100%;
 	--card-foreground: 222 47% 11%;
-	--primary: 350 85% 45%;
+	--primary: 346 83% 40%;
 	--primary-foreground: 0 0% 100%;
-	--secondary: 198 70% 94%;
+	--secondary: 210 40% 96%;
 	--secondary-foreground: 222 47% 11%;
+	--accent: 210 40% 96%;
+	--accent-foreground: 222 47% 11%;
+	--popover: 0 0% 100%;
+	--popover-foreground: 222 47% 11%;
 	--muted: 210 32% 93%;
 	--muted-foreground: 215 16% 47%;
 	--destructive: 0 72% 51%;
@@ -19,16 +23,19 @@
 	--radius: 0.6rem;
 }
 
-/* Regular CSS tokens avoid the unsupported Tailwind-only @theme at-rule. */
-:root {
+@theme {
 	--color-background: hsl(var(--background));
 	--color-foreground: hsl(var(--foreground));
 	--color-card: hsl(var(--card));
 	--color-card-foreground: hsl(var(--card-foreground));
-	--color-primary: hsl(var(--primary));
+	--color-primary: #be123c;
 	--color-primary-foreground: hsl(var(--primary-foreground));
 	--color-secondary: hsl(var(--secondary));
 	--color-secondary-foreground: hsl(var(--secondary-foreground));
+	--color-accent: hsl(var(--accent));
+	--color-accent-foreground: hsl(var(--accent-foreground));
+	--color-popover: hsl(var(--popover));
+	--color-popover-foreground: hsl(var(--popover-foreground));
 	--color-muted: hsl(var(--muted));
 	--color-muted-foreground: hsl(var(--muted-foreground));
 	--color-destructive: hsl(var(--destructive));
@@ -36,6 +43,11 @@
 	--color-border: hsl(var(--border));
 	--color-input: hsl(var(--input));
 	--color-ring: hsl(var(--ring));
+	--color-ambulance-red: #e11d48;
+	--color-ambulance-red-soft: #fff1f2;
+	--color-ambulance-teal: #0f766e;
+	--color-ambulance-teal-soft: #f0fdfa;
+	--color-ambulance-teal-light: #0d9488;
 	--radius: 0.6rem;
 }
 
@@ -47,7 +59,7 @@ body {
 	background-color: hsl(var(--background));
 	background-image:
 		radial-gradient(ellipse at 0% 0%, hsl(350 85% 45% / 0.045), transparent 35rem),
-		radial-gradient(ellipse at 100% 35%, hsl(198 70% 45% / 0.055), transparent 38rem);
+		radial-gradient(ellipse at 100% 35%, hsl(175 84% 32% / 0.055), transparent 38rem);
 	background-attachment: fixed;
 	color: hsl(var(--foreground));
 }

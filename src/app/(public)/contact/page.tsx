@@ -1,15 +1,16 @@
-import type { Metadata } from "next";
 import { Mail, MapPin, Phone } from "lucide-react";
+import type { Metadata } from "next";
 import { Card, CardContent } from "@/components/ui/card";
 import { ContactForm } from "./contact-form";
 
 export const metadata: Metadata = {
 	title: "Contact Us",
-	description: "Get in touch with Emergency Ambulance Dispatch for partnerships, support, or emergency service integration.",
+	description:
+		"Get in touch with Emergency Ambulance Dispatch for partnerships, support, or emergency service integration.",
 };
 
 const CONTACT_DETAILS = [
-	{ icon: Phone, label: "24/7 Dispatch Hotline", value: "999 / 16263" },
+	{ icon: Phone, label: "24/7 Dispatch Hotline", value: "999" },
 	{ icon: Mail, label: "Email", value: "support@rapidcare-dispatch.example" },
 	{ icon: MapPin, label: "Head Office", value: "Gulshan Avenue, Dhaka 1212, Bangladesh" },
 ];
@@ -20,8 +21,8 @@ export default function ContactPage() {
 			<div className="mx-auto max-w-2xl text-center">
 				<h1 className="text-3xl font-bold tracking-tight sm:text-4xl">Get in touch</h1>
 				<p className="mt-3 text-muted-foreground">
-					Questions about partnering a hospital, onboarding your ambulance fleet, or reporting an issue? Send us
-					a message and our team will respond within one business day.
+					Questions about partnering a hospital, onboarding your ambulance fleet, or reporting an issue? Send
+					us a message and our team will respond within one business day.
 				</p>
 			</div>
 

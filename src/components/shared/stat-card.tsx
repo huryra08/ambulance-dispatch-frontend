@@ -20,11 +20,11 @@ export function StatCard({
 			<CardContent className="flex items-center justify-between p-6">
 				<div>
 					<p className="text-sm font-medium text-muted-foreground">{title}</p>
-					<p className="mt-1 text-2xl font-bold">{value}</p>
-					{trend && <p className="mt-1 text-xs text-muted-foreground">{trend}</p>}
+					<p className="mt-1 text-2xl font-bold text-primary">{value}</p>
+					{trend && <p className="mt-1 text-xs text-ambulance-teal">{trend}</p>}
 				</div>
-				<div className="rounded-full bg-primary/10 p-3">
-					<Icon className="h-5 w-5 text-primary" />
+				<div className="rounded-xl bg-ambulance-teal-soft p-3">
+					<Icon className="h-5 w-5 text-ambulance-teal" />
 				</div>
 			</CardContent>
 		</Card>

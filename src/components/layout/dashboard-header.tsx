@@ -36,11 +36,11 @@ export function DashboardHeader({ profileHref }: { profileHref: string }) {
 	};
 
 	return (
-		<header className="sticky top-0 z-20 flex h-16 items-center justify-between border-b border-white/20 bg-[#054955] px-4 text-white shadow-sm md:px-6">
+		<header className="sticky top-0 z-20 flex h-16 shrink-0 items-center justify-between border-b border-slate-200 bg-white px-4 text-slate-900 shadow-sm md:px-6">
 			<Button
 				variant="ghost"
 				size="icon"
-				className="text-white hover:bg-slate-800 hover:text-white md:hidden"
+				className="text-slate-600 hover:bg-slate-100 hover:text-slate-950 md:hidden"
 				onClick={toggleSidebar}
 				aria-label="Toggle menu"
 			>
@@ -55,7 +55,7 @@ export function DashboardHeader({ profileHref }: { profileHref: string }) {
 						<Button
 							variant="ghost"
 							size="icon"
-							className="relative text-white hover:bg-slate-800 hover:text-white"
+							className="relative text-ambulance-teal hover:bg-ambulance-teal-soft hover:text-ambulance-teal"
 							aria-label="Notifications"
 						>
 							<Bell className="h-5 w-5" />
@@ -98,7 +98,7 @@ export function DashboardHeader({ profileHref }: { profileHref: string }) {
 					<DropdownMenuTrigger asChild>
 						<Button
 							variant="ghost"
-							className="flex items-center gap-2 px-2 text-white hover:bg-slate-800 hover:text-white"
+							className="flex items-center gap-2 px-2 text-slate-700 hover:bg-slate-100 hover:text-slate-950"
 						>
 							<ProfileAvatar name={user?.name} profileImage={user?.profileImage} className="h-8 w-8" />
 							<span className="hidden text-sm font-medium sm:inline">{user?.name}</span>
