@@ -15,6 +15,7 @@ const STATUS_STYLES: Record<string, string> = {
 	// Payment statuses
 	PENDING: "bg-ambulance-red-soft text-primary",
 	PAID: "bg-ambulance-teal-soft text-ambulance-teal",
+	CASH: "bg-ambulance-teal-soft text-ambulance-teal",
 	FAILED: "bg-ambulance-red-soft text-primary",
 	REFUNDED: "bg-gray-100 text-gray-600",
 	// Priority
@@ -34,13 +35,21 @@ const STATUS_STYLES: Record<string, string> = {
 	BLOCKED: "bg-ambulance-red-soft text-primary",
 };
 
-export function StatusBadge({ status, className }: { status: string; className?: string }) {
+export function StatusBadge({
+	status,
+	label,
+	className,
+}: {
+	status: string;
+	label?: string;
+	className?: string;
+}) {
 	return (
 		<Badge
 			variant="outline"
 			className={cn("border-transparent font-medium", STATUS_STYLES[status] || "bg-secondary", className)}
 		>
-			{status.replaceAll("_", " ")}
+			{label ?? status.replaceAll("_", " ")}
 		</Badge>
 	);
 }

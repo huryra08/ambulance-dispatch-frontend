@@ -30,3 +30,19 @@ export function useInitiatePayment() {
 		onSuccess: () => queryClient.invalidateQueries({ queryKey: ["payments"] }),
 	});
 }
+
+export function useConfirmCashPayment() {
+	const queryClient = useQueryClient();
+	return useMutation({
+		mutationFn: ({ emergencyRequestId }: { emergencyRequestId: string }) =>
+			apiFetch<Payment>("/payments/cash/confirm", {
+				method: "POST",
+				body: { emergencyRequestId },
+			}),
+		onSuccess: () =>
+			Promise.all([
+				queryClient.invalidateQueries({ queryKey: ["emergency-requests"] }),
+				queryClient.invalidateQueries({ queryKey: ["payments"] }),
+			]),
+	});
+}

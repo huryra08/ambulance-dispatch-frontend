@@ -1,11 +1,15 @@
 "use client";
 
 import { zodResolver } from "@hookform/resolvers/zod";
+import { Plus } from "lucide-react";
 import { useSearchParams } from "next/navigation";
 import { useState } from "react";
 import { useForm } from "react-hook-form";
 import { toast } from "sonner";
-import { Plus } from "lucide-react";
+import { DataTable } from "@/components/shared/data-table";
+import { PaginationControls } from "@/components/shared/pagination-controls";
+import { SearchInput } from "@/components/shared/search-input";
+import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import {
 	Dialog,
@@ -17,11 +21,12 @@ import {
 } from "@/components/ui/dialog";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
-import { DataTable } from "@/components/shared/data-table";
-import { PaginationControls } from "@/components/shared/pagination-controls";
-import { SearchInput } from "@/components/shared/search-input";
-import { useCreateHospital, useHospitals } from "@/hooks/use-hospitals";
-import { type CreateHospitalValues, createHospitalSchema } from "@/lib/validations/admin";
+import { useApproveHospital, useCreateHospital, useHospitals } from "@/hooks/use-hospitals";
+import {
+	type CreateHospitalInput,
+	type CreateHospitalValues,
+	createHospitalSchema,
+} from "@/lib/validations/admin";
 
 export function HospitalsTab() {
 	const searchParams = useSearchParams();
@@ -32,12 +37,15 @@ export function HospitalsTab() {
 	const [open, setOpen] = useState(false);
 
 	const createHospital = useCreateHospital();
+	const approveHospital = useApproveHospital();
 	const {
 		register,
 		handleSubmit,
 		reset,
 		formState: { errors, isSubmitting },
-	} = useForm<CreateHospitalValues>({ resolver: zodResolver(createHospitalSchema) as any });
+	} = useForm<CreateHospitalInput, unknown, CreateHospitalValues>({
+		resolver: zodResolver(createHospitalSchema),
+	});
 
 	const onSubmit = async (values: CreateHospitalValues) => {
 		try {
@@ -47,6 +55,15 @@ export function HospitalsTab() {
 			setOpen(false);
 		} catch (error) {
 			toast.error(error instanceof Error ? error.message : "Could not create hospital");
+		}
+	};
+
+	const handleApprove = async (hospitalId: string) => {
+		try {
+			await approveHospital.mutateAsync(hospitalId);
+			toast.success("Hospital approved");
+		} catch (error) {
+			toast.error(error instanceof Error ? error.message : "Could not approve hospital");
 		}
 	};
 
@@ -92,14 +109,25 @@ export function HospitalsTab() {
 							</div>
 							<div className="space-y-2">
 								<Label htmlFor="contactNumber">Contact number</Label>
-								<Input id="contactNumber" type="tel" placeholder="Hospital phone number" {...register("contactNumber")} />
+								<Input
+									id="contactNumber"
+									type="tel"
+									placeholder="Hospital phone number"
+									{...register("contactNumber")}
+								/>
 								{errors.contactNumber && (
 									<p className="text-sm text-destructive">{errors.contactNumber.message}</p>
 								)}
 							</div>
 							<div className="space-y-2">
 								<Label htmlFor="bedCapacity">Bed capacity</Label>
-								<Input id="bedCapacity" type="number" min="0" placeholder="Number of beds" {...register("bedCapacity")} />
+								<Input
+									id="bedCapacity"
+									type="number"
+									min="0"
+									placeholder="Number of beds"
+									{...register("bedCapacity")}
+								/>
 								{errors.bedCapacity && (
 									<p className="text-sm text-destructive">{errors.bedCapacity.message}</p>
 								)}
@@ -123,7 +151,26 @@ export function HospitalsTab() {
 							{ header: "Address", cell: (h) => h.address },
 							{ header: "Contact", cell: (h) => h.contactNumber },
 							{ header: "Beds", cell: (h) => h.bedCapacity },
-							{ header: "Status", cell: (h) => (h.isActive ? "Active" : "Inactive") },
+							{
+								header: "Status",
+								cell: (h) =>
+									h.isActive ? (
+										<Badge variant="success">Active</Badge>
+									) : (
+										<div className="flex flex-wrap items-center gap-2">
+											<Badge variant="warning">Pending</Badge>
+											<Button
+												size="sm"
+												variant="outline"
+												disabled={approveHospital.isPending}
+												aria-label={`Approve ${h.name}`}
+												onClick={() => handleApprove(h.id)}
+											>
+												{approveHospital.isPending ? "Approving..." : "Approve"}
+											</Button>
+										</div>
+									),
+							},
 						]}
 					/>
 					{data.meta && <PaginationControls page={data.meta.page} totalPages={data.meta.totalPages} />}

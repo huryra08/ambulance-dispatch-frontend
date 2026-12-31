@@ -1,14 +1,14 @@
 "use client";
 
+import { Ambulance, Building2, MapPin, Phone, User as UserIcon } from "lucide-react";
 import { useState } from "react";
 import { toast } from "sonner";
-import { Ambulance, Building2, MapPin, Phone, User as UserIcon } from "lucide-react";
+import { PageHeader } from "@/components/shared/page-header";
+import { StatusBadge } from "@/components/shared/status-badge";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
-import { PageHeader } from "@/components/shared/page-header";
-import { StatusBadge } from "@/components/shared/status-badge";
 import { useCancelRequest, useEmergencyRequest } from "@/hooks/use-emergency-requests";
 import { useInitiatePayment } from "@/hooks/use-payments";
 
@@ -130,7 +130,10 @@ export function RequestDetail({ requestId }: { requestId: string }) {
 						{request.hospital && (
 							<div className="flex items-start gap-3">
 								<Building2 className="mt-0.5 h-4 w-4 text-muted-foreground" />
-								<p>{request.hospital.name}</p>
+								<div>
+									<p className="font-medium">{request.hospital.name}</p>
+									<p className="text-muted-foreground">{request.hospital.address}</p>
+								</div>
 							</div>
 						)}
 						{request.notes && (
@@ -155,7 +158,17 @@ export function RequestDetail({ requestId }: { requestId: string }) {
 								{request.distanceKm != null && (
 									<p className="text-sm text-muted-foreground">{request.distanceKm} km</p>
 								)}
-								{request.payment && <StatusBadge status={request.payment.status} className="mt-2" />}
+								{request.payment && (
+									<StatusBadge
+										status={request.payment.status}
+										label={
+											request.payment.status === "PAID" && request.payment.gateway === "CASH"
+												? "Paid in cash"
+												: undefined
+										}
+										className="mt-2"
+									/>
+								)}
 							</CardContent>
 						</Card>
 					)}

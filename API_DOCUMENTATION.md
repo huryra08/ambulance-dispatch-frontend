@@ -225,7 +225,9 @@ Example payloads:
 | Method | Route | Description |
 |---|---|---|
 | `GET` | `/api/proxy/hospitals` | List hospitals |
+| `GET` | `/api/proxy/hospitals/active` | List active hospitals for destination selection |
 | `POST` | `/api/proxy/hospitals` | Create hospital |
+| `PATCH` | `/api/proxy/hospitals/:id/approve` | Approve a pending hospital |
 
 ### Emergency requests
 
@@ -238,6 +240,7 @@ Example payloads:
 | `POST` | `/api/proxy/emergency-requests` | Create request |
 | `POST` | `/api/proxy/emergency-requests/:id/assign` | Assign ambulance |
 | `PATCH` | `/api/proxy/emergency-requests/:id/status` | Update request status |
+| `PATCH` | `/api/proxy/emergency-requests/:id/destination` | Set the destination using `{ "hospitalId": "hosp-123" }` |
 | `PATCH` | `/api/proxy/emergency-requests/:id/cancel` | Cancel request |
 
 Example update payload:

@@ -58,8 +58,44 @@ export function useAssignAmbulance() {
 export function useUpdateRequestStatus() {
 	const queryClient = useQueryClient();
 	return useMutation({
-		mutationFn: ({ id, ...body }: { id: string; status: string; hospitalId?: string; distanceKm?: number; fareAmount?: number }) =>
-			apiFetch<EmergencyRequest>(`/emergency-requests/${id}/status`, { method: "PATCH", body }),
+		mutationFn: ({
+			id,
+			...body
+		}: {
+			id: string;
+			status: string;
+			hospitalId?: string;
+			distanceKm?: number;
+			fareAmount?: number;
+		}) => apiFetch<EmergencyRequest>(`/emergency-requests/${id}/status`, { method: "PATCH", body }),
+		onSuccess: () => queryClient.invalidateQueries({ queryKey: ["emergency-requests"] }),
+	});
+}
+
+export function useUpdateRequestDestination() {
+	const queryClient = useQueryClient();
+	return useMutation({
+		mutationFn: ({
+			id,
+			destination,
+		}: {
+			id: string;
+			destination:
+				| { hospitalId: string }
+				| {
+						newHospital: {
+							name: string;
+							address: string;
+							contactNumber: string;
+							lat: number;
+							lng: number;
+						};
+				  };
+		}) =>
+			apiFetch<EmergencyRequest>(`/emergency-requests/${id}/destination`, {
+				method: "PATCH",
+				body: destination,
+			}),
 		onSuccess: () => queryClient.invalidateQueries({ queryKey: ["emergency-requests"] }),
 	});
 }

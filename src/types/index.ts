@@ -106,7 +106,7 @@ export interface EmergencyRequest {
 	updatedAt: string;
 }
 
-export type PaymentGateway = "BKASH" | "SSLCOMMERZ";
+export type PaymentGateway = "BKASH" | "SSLCOMMERZ" | "CASH";
 export type PaymentStatus = "PENDING" | "PAID" | "FAILED" | "CANCELLED" | "REFUNDED";
 
 export interface Payment {

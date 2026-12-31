@@ -8,6 +8,7 @@ export const createHospitalSchema = z.object({
 	contactNumber: z.string().min(6, "Enter a valid phone number"),
 	bedCapacity: z.coerce.number({ message: "Bed capacity is required" }).int().min(0),
 });
+export type CreateHospitalInput = z.input<typeof createHospitalSchema>;
 export type CreateHospitalValues = z.infer<typeof createHospitalSchema>;
 
 export const createDriverSchema = z.object({
