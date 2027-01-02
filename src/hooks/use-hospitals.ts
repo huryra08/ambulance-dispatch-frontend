@@ -32,7 +32,7 @@ export function useApproveHospital() {
 	const queryClient = useQueryClient();
 	return useMutation({
 		mutationFn: (hospitalId: string) =>
-			apiFetch<Hospital>(`/hospitals/${hospitalId}/approve`, { method: "PATCH" }),
+			apiFetch<Hospital>(`/hospitals/${hospitalId}`, { method: "PATCH", body: { isActive: true } }),
 		onSuccess: () => queryClient.invalidateQueries({ queryKey: ["hospitals"] }),
 	});
 }
